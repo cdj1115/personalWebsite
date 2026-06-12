@@ -1,0 +1,17 @@
+{
+  "name": "personal-portfolio-blog",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c cyan,blue \"pnpm --filter portfolio-blog-server dev\" \"pnpm --filter portfolio-blog-client dev\"",
+    "build": "pnpm --filter portfolio-blog-client build",
+    "start": "pnpm --filter portfolio-blog-server start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
